@@ -1,6 +1,6 @@
 # FileSecure file format, version 1 (`.fsec`)
 
-Status: DRAFT for review (Phase 1). No code exists yet.
+Status: v1, implemented in Phase 2 (`src/core/`). Checked against an independent Python implementation (`reference/fsec_ref.py`) and shared test vectors (`tests/vectors.json`).
 
 ## 1. Goals
 
@@ -45,7 +45,7 @@ Status: DRAFT for review (Phase 1). No code exists yet.
 | 11 | 1 | `chunk_log2` | Plain chunk size is `2^chunk_log2` bytes. Allowed: 16 to 26. Default: 22 (4 MiB). |
 | 12 | 16 | `salt` | 16 random bytes from `crypto.getRandomValues`, new for every file |
 
-Reader rules: reject the file if `magic` or `version` is wrong, if `alg`, `key_mode` or `chunk_log2` is outside the allowed values, or if `key_mode` = 1 and `kdf_iterations` is below 600,000 or above 10,000,000. (The upper limit stops a bad file from freezing the page.)
+Reader rules: reject the file if `magic` or `version` is wrong, if `alg`, `key_mode` or `chunk_log2` is outside the allowed values, if `key_mode` = 1 and `kdf_iterations` is below 600,000 or above 10,000,000, or if `key_mode` = 2 and `kdf_iterations` is not `0`. (The upper limit stops a bad file from freezing the page.)
 
 ### 4.2 Metadata chunk
 
@@ -62,11 +62,14 @@ Reader rules: reject the file if `magic` or `version` is wrong, if `alg`, `key_m
 - `size`: exact size of the original file in bytes.
 - `modified`: last-modified time in milliseconds, may be omitted.
 
+**Exact bytes.** Writers must emit compact JSON (no spaces), with keys in this order: `v`, `name`, `type`, `size`, `modified` (leave `modified` out if unknown). Non-ASCII characters are written as plain UTF-8, not as `\u` escapes. This makes test vectors byte-exact. Readers accept any valid JSON object that has the fields above.
+
 ### 4.3 Data chunks
 
 - The original file is cut into pieces of `2^chunk_log2` bytes. Only the last piece may be shorter.
 - The number of data chunks is `max(1, ceil(size / chunk_size))`. An **empty file still has one data chunk** with zero plain bytes (only the 16-byte tag). This is so that "cut-off file" can always be detected.
 - Every data chunk is stored as `ciphertext || 16-byte tag`.
+- A data chunk that is not the last must leave some data for the chunks after it. So a file whose size is an exact multiple of the chunk size ends with a **full-size last chunk**, never an extra empty one.
 - All data chunks except the last have a stored length of exactly `chunk_size + 16` bytes. The last data chunk is **whatever bytes remain until the end of the file**. There are no per-chunk length fields.
 
 ## 5. Key derivation
@@ -83,7 +86,7 @@ One **fresh file key** is made for every file. The key length is 16 bytes for `a
 
 1. The app creates a **master key** of random bytes, the same length as the AES key (16 or 32 bytes).
 2. `file_key = HKDF-SHA256(ikm = master_key, salt = salt, info = "FSEC v1 file key", length = key_length)`
-3. Text form shown to the user: hex in groups of 8 characters joined with `-`, then a final group of 4 hex characters = the first 2 bytes of `SHA-256(master_key)`. The check group catches typing mistakes. It is not secret and adds no security.
+3. Text form shown to the user: hex in groups of 8 characters joined with `-`, then a final group of 4 hex characters = the first 2 bytes of `SHA-256(master_key)`. The check group catches typing mistakes. It is not secret and adds no security. Writers use lower-case hex. Readers accept upper or lower case and ignore spaces and dashes.
 
 ## 6. Nonce and authentication data
 
@@ -129,7 +132,9 @@ What this gives us:
 The stored `name` comes from the file, so it is **not trusted**. On decrypt, before saving:
 
 - Remove any path parts (`/`, `\`, `..`) and control characters.
-- Reject or replace names that are empty or only dots.
+- Remove invisible direction-control characters (for example U+202E), which can make `photo<RLO>gpj.exe` look like `photoexe.jpg`.
+- Replace the characters `< > : " | ? *` with `_`. Remove trailing dots and spaces. Prefix Windows device names (`CON`, `NUL`, `COM1`, and so on) with `_`.
+- Replace names that are empty or only dots with `decrypted-file`.
 - Limit to 255 bytes.
 - Never let the name decide a folder. The user's save dialog decides where it goes.
 
@@ -157,6 +162,5 @@ This is checked when a user **encrypts**. It is never enforced when decrypting, 
 
 ## 12. Open items for later phases
 
-- Phase 2 adds **test vectors** (fixed inputs and exact output bytes), so any language can check its implementation.
-- Phase 2 also adds a Python reference decryptor for cross-checking.
+- Done in Phase 2: test vectors (`tests/vectors.json`) and a Python reference (`reference/fsec_ref.py`) that can both encrypt and decrypt.
 - A future version 2 may move to Argon2id for password hashing. The `version` byte and `kdf_iterations` field leave room for this.

@@ -1,24 +1,41 @@
-# FileSecure_AES
-File Secure can be used to encrypt and decrypt your files using AES 128, 192 and 256
+# filesecure-web
 
-Following modifications have been introduced in the current version
-1. An Intuitive GUI has been Introduced for ease of non-developer users
-2. Parallel Processing has been Introduced to Optimize the Application
+Browser-based file encryption. AES-128 / AES-256 in GCM mode, chunked, using only the Web Crypto API.
+The file, the password and the key never leave the user's computer.
 
-Prerequisites:Python 3 with following libraries tkinter, copy, math, random and concurrent.futures 
+Status: **Phase 2** (crypto core + tests). No UI yet.
 
-Run the Application: python FileSecure.py
+## Layout
 
-Steps to perform Encryption
-1. Select the AES encryption key as per the security needs between available encryption schemes (128, 192 and 256)
-2. Select the file which needs to be encrypted
-3. Select the folder where encrypted file and key needs to be stored
-4. Press Start Encryption
+| Path | What |
+|---|---|
+| `docs/FORMAT_SPEC.md` | The `.fsec` file format (version 1) |
+| `src/core/` | Crypto core. Plain ES modules, no dependencies, no build step |
+| `tests/` | 40 tests: round trips, tampering, vectors, Python cross-check |
+| `reference/fsec_ref.py` | Independent Python implementation of the spec |
 
-Steps to perform decryption
-1. Select the AES encryption key as per the security needs between available encryption schemes (128, 192 and 256)
-2. Select the file which needs to be decrypted
-3. Select the folder where decrypted file needs to be stored
-4. Enter the format of origional file
-5. Enter the key used to encrypt the file
-6. Press Start Decryption
+## Run the tests
+
+Needs Node 20+ (tested on 22). The cross-check tests also need `python3` and `pip install cryptography`
+(they are skipped if these are missing).
+
+    npm test          # all tests
+    npm run bench     # speed test (Node, 128 MiB)
+
+## Use the core (in Node or a browser)
+
+```js
+import { encryptBytes, decryptBytes, generateMasterKey, formatMasterKey, parseMasterKey } from './src/index.js';
+
+// password mode
+const file = await encryptBytes(bytes, { alg: 256, mode: 'password', secret: 'a long passphrase', name: 'a.pdf', type: 'application/pdf' });
+const { data, meta } = await decryptBytes(file, 'a long passphrase');   // meta.name is safe to use as a download name
+
+// random key mode
+const key  = generateMasterKey(256);          // Uint8Array(32)
+const text = await formatMasterKey(key);      // show this to the user once
+const { key: k } = await parseMasterKey(text); // user types it back later
+```
+
+For big files, Phase 3 will use `Encryptor` and `Decryptor` (already in `src/core/core.js`) chunk by chunk,
+so that the whole file is never held in memory.

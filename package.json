@@ -1,0 +1,11 @@
+{
+  "name": "filesecure-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based file encryption (AES-GCM, chunked). Core library.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "bench": "node tests/bench.mjs"
+  }
+}
