@@ -5,3 +5,9 @@ export { deriveFileKey, generateMasterKey, formatMasterKey, parseMasterKey } fro
 export { sealChunk, openChunk, makeNonce, makeAad } from './core/chunks.js';
 export { sanitizeFileName, limitNameBytes } from './core/names.js';
 export { Encryptor, Decryptor, encryptBytes, decryptBytes } from './core/core.js';
+export { MEMORY_CAP_BYTES, detectCapabilities, formatBytes } from './io/capabilities.js';
+export { FileSource, BytesSource } from './io/source.js';
+export { FileSystemSink, MemorySink, tooBigMessage } from './io/sinks.js';
+export { encryptStream, prepareDecrypt } from './io/pipeline.js';
+export { createHandler, describeError } from './worker/handler.js';
+export { CryptoClient } from './client.js';

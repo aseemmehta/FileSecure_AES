@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FileSecure: encrypt and decrypt files in your browser</title>
+<meta name="description" content="Encrypt and decrypt files with AES in your browser. Your file, password and key are never uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap"><span class="brand">FileSecure</span></div></header>
+
+<main id="main" class="wrap">
+  <noscript><p class="notice error">FileSecure needs JavaScript to encrypt files in your browser.</p></noscript>
+  <p id="support-error" class="notice error" role="alert" hidden></p>
+
+  <!-- HOME -->
+  <section id="screen-home" data-screen>
+    <h1 tabindex="-1" data-focus>Encrypt files in your browser</h1>
+    <p class="lead">Pick a file, choose a password or a random key, and get an encrypted <code>.fsec</code> file.
+      Everything happens on this device. Your file, password and key are never uploaded.</p>
+    <div class="row big-actions">
+      <button type="button" id="btn-go-encrypt" class="btn primary">Encrypt a file</button>
+      <button type="button" id="btn-go-decrypt" class="btn secondary">Decrypt a file</button>
+    </div>
+    <p id="note-browser" class="notice warn" hidden></p>
+    <ul class="facts-list">
+      <li>Standard AES-GCM encryption (AES-256 or AES-128), run by your browser's own crypto.</li>
+      <li>Big files work: the file is processed in small pieces, so it does not fill your memory (Chrome and Edge).</li>
+      <li>If you lose the password or key, nobody can recover your file. Not even us.</li>
+    </ul>
+  </section>
+
+  <!-- ENCRYPT -->
+  <section id="screen-encrypt" data-screen hidden>
+    <h1 tabindex="-1" data-focus>Encrypt a file</h1>
+
+    <div class="card">
+      <h2>1. Choose a file</h2>
+      <label class="drop" id="enc-drop" for="enc-file">
+        <input type="file" id="enc-file" class="sr-input">
+        <span class="drop-main">Choose a file</span>
+        <span class="drop-sub">or drag it here</span>
+      </label>
+      <p id="enc-file-info" class="muted" aria-live="polite"></p>
+      <p id="enc-file-error" class="notice error" role="alert" hidden></p>
+      <p id="enc-big-warning" class="notice warn" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>2. Choose the strength</h2>
+      <fieldset class="choices">
+        <legend class="sr">AES size</legend>
+        <label class="choice"><input type="radio" name="enc-alg" value="256" checked><span><strong>AES-256</strong><br>Recommended</span></label>
+        <label class="choice"><input type="radio" name="enc-alg" value="128"><span><strong>AES-128</strong><br>Also strong, shorter key</span></label>
+      </fieldset>
+    </div>
+
+    <div class="card">
+      <h2>3. Choose how to unlock the file</h2>
+      <fieldset class="choices">
+        <legend class="sr">Key type</legend>
+        <label class="choice"><input type="radio" name="enc-mode" value="password" checked><span><strong>Password</strong><br>Easy to carry. Use a long one.</span></label>
+        <label class="choice"><input type="radio" name="enc-mode" value="key"><span><strong>Random key</strong><br>Strongest. You must save it.</span></label>
+      </fieldset>
+
+      <div id="enc-password-box">
+        <label for="enc-pw">Password</label>
+        <div class="input-row">
+          <input id="enc-pw" type="password" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button type="button" id="enc-pw-toggle" class="btn secondary small" aria-pressed="false">Show</button>
+        </div>
+        <label for="enc-pw2">Repeat the password</label>
+        <input id="enc-pw2" type="password" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+        <div id="enc-meter" class="meter" data-score="" role="img" aria-label="Password strength: not set yet">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p id="enc-strength-text" class="muted" aria-live="polite"></p>
+        <ul id="enc-checklist" class="checklist">
+          <li data-check="length"><span class="mark" aria-hidden="true">○</span><span class="sr state">Not done: </span>At least 14 characters</li>
+          <li data-check="strong"><span class="mark" aria-hidden="true">○</span><span class="sr state">Not done: </span>Strong enough (rated Good or better)</li>
+          <li data-check="match"><span class="mark" aria-hidden="true">○</span><span class="sr state">Not done: </span>Both passwords match</li>
+        </ul>
+        <button type="button" id="enc-gen" class="btn secondary">Generate a passphrase for me</button>
+        <p id="enc-gen-status" class="muted" aria-live="polite"></p>
+      </div>
+
+      <div id="enc-key-box" hidden>
+        <p>This is your key. Save it now, somewhere safe and apart from the encrypted file.</p>
+        <code id="enc-key-text" class="keybox" tabindex="0"></code>
+        <div class="row">
+          <button type="button" id="enc-key-copy" class="btn secondary">Copy key</button>
+          <button type="button" id="enc-key-download" class="btn secondary">Download key file</button>
+        </div>
+        <p id="enc-key-status" class="muted" aria-live="polite"></p>
+        <label class="check"><input type="checkbox" id="enc-key-saved"><span>I saved this key. I understand that without it nobody can open the file.</span></label>
+      </div>
+    </div>
+
+    <p class="notice warn">No recovery: if you lose the password or key, your file cannot be opened. Not even by us.</p>
+    <p id="enc-error" class="notice error" role="alert" hidden></p>
+    <p id="enc-start-hint" class="muted"></p>
+    <div class="row">
+      <button type="button" id="enc-start" class="btn primary" disabled aria-describedby="enc-start-hint">Encrypt</button>
+      <button type="button" id="enc-back" class="btn secondary">Back</button>
+    </div>
+  </section>
+
+  <!-- DECRYPT -->
+  <section id="screen-decrypt" data-screen hidden>
+    <h1 tabindex="-1" data-focus>Decrypt a file</h1>
+
+    <div class="card">
+      <h2>1. Choose the encrypted file</h2>
+      <label class="drop" id="dec-drop" for="dec-file">
+        <input type="file" id="dec-file" class="sr-input">
+        <span class="drop-main">Choose a .fsec file</span>
+        <span class="drop-sub">or drag it here</span>
+      </label>
+      <p id="dec-file-info" class="muted" aria-live="polite"></p>
+      <p id="dec-file-error" class="notice error" role="alert" hidden></p>
+    </div>
+
+    <div class="card" id="dec-secret-card" hidden>
+      <h2>2. Enter the <span id="dec-secret-kind">password</span></h2>
+      <div id="dec-password-box">
+        <label for="dec-pw">Password</label>
+        <div class="input-row">
+          <input id="dec-pw" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button type="button" id="dec-pw-toggle" class="btn secondary small" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <div id="dec-key-box" hidden>
+        <label for="dec-key">Key</label>
+        <textarea id="dec-key" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+      </div>
+      <p id="dec-error" class="notice error" role="alert" hidden></p>
+      <div class="row"><button type="button" id="dec-check" class="btn primary">Check</button></div>
+      <p id="dec-status" class="muted" aria-live="polite"></p>
+    </div>
+
+    <div class="card" id="dec-opened" hidden>
+      <h2>3. Save the decrypted file</h2>
+      <p>Accepted. This is the file inside:</p>
+      <dl class="facts">
+        <dt>Name</dt><dd id="dec-name"></dd>
+        <dt>Size</dt><dd id="dec-size"></dd>
+        <dt>Date</dt><dd id="dec-date"></dd>
+      </dl>
+      <p id="dec-name-note" class="muted" hidden></p>
+      <p id="dec-big-warning" class="notice warn" hidden></p>
+      <p id="dec-save-error" class="notice error" role="alert" hidden></p>
+      <div class="row">
+        <button type="button" id="dec-save" class="btn primary">Decrypt and save</button>
+        <button type="button" id="dec-discard" class="btn secondary">Choose another file</button>
+      </div>
+    </div>
+
+    <div class="row"><button type="button" id="dec-back" class="btn secondary">Back</button></div>
+  </section>
+
+  <!-- WORKING -->
+  <section id="screen-working" data-screen hidden>
+    <h1 id="work-title" tabindex="-1" data-focus>Working…</h1>
+    <p id="work-file" class="muted"></p>
+    <div id="work-bar" class="bar" role="progressbar" aria-labelledby="work-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="work-fill" class="fill"></div>
+    </div>
+    <p class="stats"><span id="work-percent">0%</span> · <span id="work-speed">—</span> · <span id="work-eta">time left: —</span></p>
+    <p id="work-sr" class="sr" aria-live="polite"></p>
+    <p class="notice warn">Keep this tab open and your computer awake until it finishes. If it stops, you have to start again.</p>
+    <button type="button" id="work-cancel" class="btn secondary">Cancel</button>
+  </section>
+
+  <!-- DONE -->
+  <section id="screen-done" data-screen hidden>
+    <h1 id="done-title" tabindex="-1" data-focus>Done</h1>
+    <p id="done-text"></p>
+    <div id="done-download-box" hidden>
+      <a id="done-download" class="btn primary" href="#" download>Download</a>
+      <p class="muted">Your browser keeps the result in memory until you leave this page.</p>
+    </div>
+    <div id="done-key-box" hidden>
+      <p class="notice warn">Your key is shown again. Make sure you saved it. Without it the file cannot be opened.</p>
+      <code id="done-key-text" class="keybox" tabindex="0"></code>
+      <div class="row">
+        <button type="button" id="done-key-copy" class="btn secondary">Copy key</button>
+        <button type="button" id="done-key-download" class="btn secondary">Download key file</button>
+      </div>
+      <p id="done-key-status" class="muted" aria-live="polite"></p>
+    </div>
+    <div class="row">
+      <button type="button" id="done-again" class="btn primary">Do another file</button>
+      <button type="button" id="done-home" class="btn secondary">Home</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>No account, no upload, no analytics on this page.</p>
+  <p class="muted">Passphrase words: EFF large wordlist. Password strength: zxcvbn-ts.</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
