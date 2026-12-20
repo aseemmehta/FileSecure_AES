@@ -9,6 +9,7 @@ import { evaluatePassword, SCORE_LABELS } from './policy.js';
 import { loadStrength } from './strength.js';
 import { extractKeyText, keyFileText } from './keytext.js';
 import { userMessage } from './messages.js';
+import { initThemeToggle } from '../../assets/js/theme.js';
 
 // Everything runs inside start(), called by boot.js, so a framed page can be refused before anything is wired up.
 export function start() {
@@ -342,7 +343,10 @@ export function start() {
     refreshEncrypt();
     const key = generateMasterKey(enc.alg);
     const text = await formatMasterKey(key);
-    if (enc.mode !== 'key' || key.length * 8 !== enc.alg) return; // the user changed the choice meanwhile
+    if (enc.mode !== 'key' || key.length * 8 !== enc.alg) {
+      key.fill(0); // the user changed the choice meanwhile
+      return;
+    }
     enc.key = key;
     enc.keyText = text;
     $('enc-key-text').textContent = text;
@@ -525,7 +529,7 @@ export function start() {
   function showOpened(meta) {
     $('dec-name').textContent = meta.name;
     $('dec-size').textContent = formatBytes(meta.size);
-    $('dec-date').textContent = meta.modified ? new Date(meta.modified).toLocaleString() : 'not stored';
+    $('dec-date').textContent = meta.modified != null ? new Date(meta.modified).toLocaleString() : 'not stored';
     setNotice($('dec-name-note'), meta.originalName !== meta.name ? 'The name stored in the file had unsafe characters, so it was cleaned.' : '');
     setNotice($('dec-big-warning'), meta.size >= BIG_FILE_BYTES ? bigFileText(meta.size) : '');
     const tooBig = !caps.fileSystemAccess && meta.size > caps.memoryCapBytes;
@@ -600,6 +604,7 @@ export function start() {
     setNotice($('support-error'), 'Something went wrong. Please reload the page and try again.');
   });
 
+  initThemeToggle(document.getElementById('theme-toggle'));
   checkSupport();
   refreshEncrypt();
 }

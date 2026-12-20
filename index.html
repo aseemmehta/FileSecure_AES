@@ -25,7 +25,7 @@
   <a class="brand" href="./"><span class="mono" aria-hidden="true">FS</span><span class="nm">FileSecure</span></a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
-    <a href="#trust">Trust</a>
+    <a href="#details">Details</a>
     <a href="#faq">FAQ</a>
   </nav>
   <button class="tog" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" aria-pressed="false">
@@ -96,22 +96,24 @@
     </ol>
   </section>
 
-  <section id="trust" aria-labelledby="trust-h">
-    <h2 id="trust-h" class="rv">Why you can trust it</h2>
+  <section id="details" aria-labelledby="details-h">
+    <h2 id="details-h" class="rv">Under the hood</h2>
+    <p class="intro rv">The important parts are simple: the work happens in your browser, the file format is documented, and the code can be checked.</p>
     <div class="split">
       <div class="stack">
-        <div class="card rv"><h3>It runs in your browser</h3><p>The encryption is done by your browser's own crypto (the Web Crypto API). The site is only static files. There is no server that could receive your file, your password or your key.</p></div>
-        <div class="card rv"><h3>Standard, tested crypto</h3><p>AES-GCM encrypts each piece and checks that nobody changed it. Passwords are stretched with PBKDF2 (600,000 rounds). A separate Python program, written only from the written spec, opens the files this tool makes, and the reverse.</p></div>
-        <div class="card rv"><h3>Open and checkable</h3><p>The code is open source<span data-when="repo-set" hidden> (<a data-link="repo">view it on GitHub</a>)</span>. The tool page loads no outside scripts and has no analytics. You still have to trust the code this site serves, which is why it is kept small and public.</p></div>
+        <div class="card rv"><h3>Runs on your device</h3><p>Encryption and decryption use your browser's built-in Web Crypto API. This site is static files, with no account and no upload step for your files, passwords, or keys.</p></div>
+        <div class="card rv"><h3>Standard encryption</h3><p>Files are encrypted with AES-GCM (256-bit or 128-bit). Each piece is checked, so a changed, cut-off, or reordered file fails to open. Passwords are stretched with PBKDF2 (SHA-256, 600,000 rounds), and every file gets a fresh random salt.</p></div>
+        <div class="card rv"><h3>Open format and code</h3><p>The <code>.fsec</code> format is written down in a spec<span data-when="repo-set" hidden> (<a data-link="spec">read it</a>)</span>, and a separate Python reference can open files made by this tool. The source code is available<span data-when="repo-set" hidden> on <a data-link="repo">GitHub</a></span>.</p></div>
       </div>
       <aside class="card side rv" aria-labelledby="check-h">
-        <h3 id="check-h">Check it yourself</h3>
+        <h3 id="check-h">See for yourself</h3>
         <ol>
           <li>Open your browser's developer tools (F12, or Cmd+Option+I on a Mac).</li>
           <li>Go to the <strong>Network</strong> tab.</li>
           <li>Encrypt a file in the tool.</li>
-          <li>Look at the list. You will see no request that carries your file. Only a few script files from this site are loaded.</li>
+          <li>The list should show local page files only, not a request carrying your file.</li>
         </ol>
+        <p class="muted">You still have to trust the code this site serves. Keeping the code small and public makes that easier to inspect.</p>
       </aside>
     </div>
   </section>

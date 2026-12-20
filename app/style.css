@@ -12,12 +12,12 @@ body {
   font: 400 16px/1.55 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-.top { border-bottom: 1px solid var(--border); background: var(--card); }
-.top .wrap { padding-top: 14px; padding-bottom: 14px; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; color: var(--fg); text-decoration: none; }
-.mono { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-size: .85rem; font-weight: 800; }
-.toplink { color: var(--muted); font-weight: 600; font-size: .95rem; }
+/* Shared landing-page dock banner, kept in normal flow on the tool page. */
+header.bar { position: static !important; top: auto !important; z-index: 50; padding: 12px 16px 8px; margin: 0; background: var(--bg) !important; overflow: visible !important; display: block !important; }
+header.bar .dock { margin: 0 auto; overflow: visible; flex-wrap: wrap; background: var(--surface) !important; }
+header.bar .brand .nm { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }
+header.bar .dock nav { display: flex !important; gap: .15rem; flex-wrap: wrap; }
+@media (max-width: 680px) { header.bar .dock nav { display: flex !important; } }
 html[data-framed] [data-screen] { display: none !important; }
 main { padding-top: 24px; padding-bottom: 32px; }
 h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; }
@@ -45,9 +45,20 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
 .btn.secondary { background: transparent; color: var(--fg); border-color: var(--border); }
 .btn.secondary:hover:not(:disabled) { border-color: var(--fg); }
+.btn.action {
+  background: linear-gradient(160deg, var(--grad-a), var(--grad-b));
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--green) 24%, var(--border));
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.btn.action:hover:not(:disabled) {
+  filter: brightness(0.99);
+  border-color: var(--green);
+}
+.btn.action svg { color: var(--green); flex: none; }
 .btn.small { min-width: 72px; padding: 0 12px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.big-actions .btn { flex: 1 1 200px; }
+.big-actions .btn { flex: 1 1 200px; gap: 10px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 label { display: block; font-weight: 600; margin: 14px 0 6px; }

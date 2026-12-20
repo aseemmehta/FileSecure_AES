@@ -85,7 +85,7 @@ Needs Node 20+ (tested on 22). The Python cross-checks need `python3` and `pip i
 
 ## The tool page
 
-- Screens: Home, Encrypt, Decrypt, progress, done. Light/dark: the stored choice (key `theme`), otherwise the system setting.
+- Screens: Home, Encrypt, Decrypt, progress, done. The tool uses the same banner and theme as the landing page (stored choice `theme`, otherwise the system setting).
 - Encrypt: AES-256 (default) or AES-128. Password (zxcvbn rating Good or better, at least 14 characters, local checks only)
   or a random key (shown once, Copy and Download, "I saved it" box). Passphrase button: 6 words from 7,776 (about 77 bits).
 - Decrypt: reads the header to ask for a password or a key, checks it first, shows the real file name and size, then saves.
