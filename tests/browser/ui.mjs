@@ -87,7 +87,7 @@ const upload = async (page, sel, path) => (await page.$(sel)).uploadFile(path);
 const pyDecrypt = (src, dst, ...secretArgs) => spawnSync('python3', [REF, 'decrypt', src, dst, ...secretArgs], { encoding: 'utf8' });
 
 async function axeAudit(page, label) {
-  await page.addScriptTag({ path: AXE });
+  await page.evaluate(readFileSync(AXE, 'utf8')); // via the debug channel, so the page's security policy stays in force
   const v = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'best-practice'] }))
     .violations.map((x) => ({ id: x.id, impact: x.impact, target: x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ') })));
   const bad = v.filter((x) => x.impact === 'serious' || x.impact === 'critical');
@@ -107,7 +107,7 @@ await test('page loads: no console errors, only same-origin requests, no storage
   const page = await openPage();
   ok(await visible(page, '#screen-home'), 'home visible');
   ok((await page.title()).includes('FileSecure'), 'title');
-  ok(srv.requests.every((p) => p.startsWith('/app/') || p.startsWith('/src/') || p.startsWith('/vendor/')), 'unexpected files requested');
+  ok(srv.requests.every((p) => p.startsWith('/app/') || p.startsWith('/src/') || p.startsWith('/vendor/') || p.startsWith('/assets/')), 'unexpected files requested');
   const used = await page.evaluate(() => ({ ls: localStorage.length, ss: sessionStorage.length, cookie: document.cookie }));
   ok(used.ls === 0 && used.ss === 0 && used.cookie === '', JSON.stringify(used));
   await page.close();

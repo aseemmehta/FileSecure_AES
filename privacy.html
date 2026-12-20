@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/theme-init.js"></script>
+<title>Privacy | FileSecure</title>
+<meta name="description" content="What FileSecure does and does not do with your data. Your files, passwords and keys never leave your device.">
+<meta name="theme-color" content="#F7F8F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="bar"><div class="dock">
+  <a class="brand" href="./"><span class="mono" aria-hidden="true">FS</span><span class="nm">FileSecure</span></a>
+  <nav aria-label="Main"><a href="./">Home</a></nav>
+  <button class="tog" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" aria-pressed="false">
+    <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <a class="btn sm" href="app/" data-track="nav">Open the tool</a>
+</div></header>
+
+<main id="main" class="page" tabindex="-1">
+  <article class="prose">
+    <h1>Privacy</h1>
+    <p class="lead">Short version: your files, passwords and keys never leave your device. This page explains the few small things that do happen.</p>
+
+    <h2>The tool</h2>
+    <p>The tool page runs entirely in your browser. It does <strong>not</strong> send your file, your file name, your password or your key anywhere. It has no analytics, no cookies and no ads. The only thing it reads is your light or dark theme choice, if you made one on this site.</p>
+
+    <h2>This page and analytics</h2>
+    <div data-when="analytics-on" hidden>
+      <p>Optional analytics (Google Analytics 4) are <strong>off by default</strong>. If you press <strong>Allow</strong>, the landing and privacy pages count page views and clicks on &ldquo;Open the tool&rdquo;. Google Analytics sets cookies named <code>_ga</code> and <code>_ga_</code> followed by an ID. Ad storage, ad personalization and Google signals are switched off.</p>
+      <p>If you press <strong>Decline</strong>, or do nothing, nothing is loaded from Google and no analytics cookies are set. You can change your mind at any time with <strong>Analytics settings</strong> in the page footer. Declining removes the analytics cookies.</p>
+    </div>
+    <div data-when="analytics-off">
+      <p>This site currently has <strong>no analytics</strong>. Nothing is loaded from Google or any other outside service.</p>
+    </div>
+
+    <h2>What is stored on your device</h2>
+    <ul>
+      <li><strong>Theme choice</strong> (light or dark), if you use the toggle. It is saved in your browser under the name <code>theme</code>.</li>
+      <li data-when="analytics-on" hidden><strong>Your analytics choice</strong>, saved under the name <code>filesecure-consent-ga</code>.</li>
+      <li data-when="analytics-on" hidden><strong>Analytics cookies</strong>, only if you pressed Allow.</li>
+      <li>The tool page stores nothing.</li>
+    </ul>
+
+    <h2>Hosting</h2>
+    <p>This site is hosted on GitHub Pages. GitHub may log technical data such as IP addresses when you load the pages. See GitHub's own privacy statement for details.</p>
+
+    <h2>Fonts and libraries</h2>
+    <p>The fonts and all scripts are served from this site. No Google Fonts and no other outside scripts are used. The only exception is Google Analytics, and only if you pressed Allow.</p>
+
+    <h2>Questions</h2>
+    <p><span data-when="issues-set" hidden>Use <a data-link="issues">this link</a> to report a problem or ask a question.</span><span data-when="issues-unset">A contact link will be added here.</span></p>
+    <p>Last updated: 19 December 2026.</p>
+  </article>
+</main>
+
+<footer class="page foot">
+  <ul class="foot-links">
+    <li><a href="./">Home</a></li>
+    <li><button type="button" class="footer-link" id="analytics-settings" hidden>Analytics settings</button></li>
+    <li><a data-link="repo" hidden>Source code</a></li>
+  </ul>
+</footer>
+
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

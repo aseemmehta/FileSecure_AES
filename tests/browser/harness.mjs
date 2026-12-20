@@ -8,12 +8,16 @@ import puppeteer from 'puppeteer-core';
 export const ROOT = new URL('../../', import.meta.url).pathname;
 const MIME = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json' };
 
-export async function startServer() {
+export async function startServer({ prefix = '' } = {}) {
   const requests = [];
   const server = http.createServer(async (req, res) => {
     try {
       let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
       if (p.includes('..')) throw new Error('no');
+      if (prefix) { // simulate a project site such as /repo-name/: nothing outside the prefix exists
+        if (p !== prefix && !p.startsWith(prefix + '/')) throw new Error('outside prefix');
+        p = p.slice(prefix.length) || '/';
+      }
       if (p.endsWith('/')) p += 'index.html';
       const data = await readFile(join(ROOT, p));
       requests.push(p);

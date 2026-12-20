@@ -3,18 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/js/theme-init.js"></script>
 <meta name="color-scheme" content="light dark">
 <title>FileSecure: encrypt and decrypt files in your browser</title>
 <meta name="description" content="Encrypt and decrypt files with AES in your browser. Your file, password and key are never uploaded.">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="top"><div class="wrap"><span class="brand">FileSecure</span></div></header>
+<header class="top"><div class="wrap topbar">
+  <a class="brand" href="../"><span class="mono" aria-hidden="true">FS</span><span>FileSecure</span></a>
+  <a class="toplink" href="../#how">How it works</a>
+</div></header>
 
 <main id="main" class="wrap">
   <noscript><p class="notice error">FileSecure needs JavaScript to encrypt files in your browser.</p></noscript>
   <p id="support-error" class="notice error" role="alert" hidden></p>
+  <p id="framed-notice" class="notice error" role="alert" hidden>FileSecure cannot run inside another page, because that page could see what you type.
+    <a href="./" target="_blank" rel="noopener">Open FileSecure in its own tab</a>.</p>
 
   <!-- HOME -->
   <section id="screen-home" data-screen>
@@ -200,9 +209,10 @@
 
 <footer class="wrap foot">
   <p>No account, no upload, no analytics on this page.</p>
+  <p class="muted"><a href="../">About FileSecure</a> · <a href="../privacy.html">Privacy</a></p>
   <p class="muted">Passphrase words: EFF large wordlist. Password strength: zxcvbn-ts.</p>
 </footer>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/boot.js"></script>
 </body>
 </html>
