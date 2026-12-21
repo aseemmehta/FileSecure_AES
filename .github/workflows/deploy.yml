@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare static site
+        env:
+          GA_MEASUREMENT_ID: ${{ secrets.GA_MEASUREMENT_ID }}
+        run: |
+          mkdir -p dist
+          cp -R index.html privacy.html app assets src vendor dist/
+          if [ -n "${GA_MEASUREMENT_ID}" ]; then
+            python3 -c "import os, pathlib; p=pathlib.Path('dist/assets/js/config.js'); s=p.read_text(); needle=\"export const GA_ID = '';\"; assert needle in s, 'GA_ID placeholder not found'; p.write_text(s.replace(needle, \"export const GA_ID = '\" + os.environ['GA_MEASUREMENT_ID'] + \"';\"))"
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -16,6 +16,13 @@ Next: **Phase 6** (hardening, final checks, deploy). See "Before you publish" be
 Opening the files straight from disk (`file://`) does not work, because modules and workers need a server.
 Use Chrome or Edge for the full experience (big files, Save dialog).
 
+## Run with Docker
+
+    docker compose up --build
+    # open http://localhost:8080/
+
+This serves the same static site with nginx (no build step, no backend).
+
 ## Layout
 
 | Path | What |
