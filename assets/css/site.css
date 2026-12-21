@@ -1,0 +1,183 @@
+/* Landing and privacy pages. Style follows the portfolio: floating glass dock, pill buttons, big tight headings, 22px cards. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.6 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { /* soft green glow behind the top of the page */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60rem 28rem at 50% -8%, color-mix(in srgb, var(--green) 16%, transparent), transparent 70%);
+}
+a { color: var(--green); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+main:focus { outline: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: color-mix(in srgb, var(--ink) 8%, transparent); padding: .1em .4em; border-radius: 6px; }
+
+.skip { position: absolute; left: -999px; top: .5rem; z-index: 60; background: var(--surface); color: var(--ink); padding: .6rem .9rem; border-radius: 10px; }
+.skip:focus { left: .5rem; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.page { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* ---- dock ---- */
+.bar { position: sticky; top: 0; z-index: 30; padding: .75rem 1rem; }
+.dock {
+  max-width: 62rem; margin: 0 auto; display: flex; align-items: center; gap: .5rem; padding: .45rem .55rem;
+  border-radius: 999px; background: var(--glass); border: 1px solid var(--rim); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+}
+.brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; font-weight: 800; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.mono { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--green); color: var(--on-green); font-size: .85rem; font-weight: 800; letter-spacing: .02em; }
+.dock nav { display: flex; gap: .15rem; }
+.dock nav a { padding: .5rem .9rem; border-radius: 999px; color: var(--mute); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.dock nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--green) 12%, transparent); }
+.tog { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.tog:hover { border-color: var(--green); }
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: 0 1.5rem;
+  border-radius: 999px; border: 1px solid transparent; background: var(--green); color: var(--on-green);
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s var(--ease), filter .2s;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn.sm { min-height: 2.4rem; padding: 0 1.1rem; font-size: .92rem; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--green); filter: none; }
+.btn.light { background: var(--on-green); color: var(--green); }
+
+/* ---- type and sections ---- */
+h1, h2, h3 { margin: 0; letter-spacing: -.03em; line-height: 1.1; }
+h2 { font-size: clamp(1.8rem, 4.2vw, 2.7rem); font-weight: 800; margin-bottom: 1.4rem; }
+h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; }
+section { padding: 4.5rem 0 .5rem; }
+.eyebrow { display: inline-block; color: var(--green); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+
+.hero { padding: 4rem 0 1.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 8.2vw, 5.6rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; max-width: 15ch; margin: .7rem 0 1.2rem; }
+.intro { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--mute); max-width: 40rem; margin: 0; }
+.cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.8rem 0 0; }
+.stage { margin-top: 2.5rem; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--grad-a), var(--grad-b)); box-shadow: var(--shadow-up); overflow: hidden; }
+.stage svg { display: block; width: 100%; height: auto; }
+
+/* ---- cards, steps, split ---- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem; box-shadow: var(--shadow); }
+.card h3 { margin-bottom: .45rem; }
+.card p { margin: 0; color: var(--mute); }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.steps > li { counter-increment: step; display: flex; }
+.steps > li > .card { flex: 1; }
+.steps > li > .card::before {
+  content: counter(step); display: grid; place-items: center; width: 2.3rem; height: 2.3rem; margin-bottom: .9rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--green) 14%, var(--surface)); color: var(--ink); font-weight: 800;
+}
+.split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.stack { display: grid; gap: 1rem; }
+.side { position: sticky; top: 6rem; }
+.side ol { margin: .8rem 0 0; padding-left: 1.25rem; color: var(--mute); }
+.side li { margin: .55rem 0; }
+
+/* ---- FAQ ---- */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 0 1.2rem; margin: .7rem 0; }
+summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-weight: 700; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--green); font-weight: 800; }
+details[open] summary::after { content: "\2013"; }
+details p { margin: 0 0 1rem; color: var(--mute); }
+
+/* ---- closing band ---- */
+.band { margin: 4.5rem 0 1rem; padding: 2.8rem 1.5rem; border-radius: 28px; background: var(--green); color: var(--on-green); text-align: center; }
+.band h2 { margin-bottom: .6rem; }
+.band p { margin: 0 auto 1.4rem; max-width: 32rem; font-size: 1.1rem; }
+
+/* ---- footer ---- */
+.foot { padding: 3rem 0 2.5rem; color: var(--mute); font-size: .94rem; }
+.foot p { margin: .4rem 0; }
+.foot a, .footer-link { color: var(--mute); }
+.footer-link { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.foot-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; list-style: none; padding: 0; margin: 0 0 .8rem; }
+
+/* ---- consent banner ---- */
+.consent {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 50; max-width: 36rem; margin: 0 auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; padding: 1rem 1.2rem; box-shadow: var(--shadow-up);
+}
+.consent p { margin: 0 0 .8rem; font-size: .95rem; }
+.consent .cta { margin: 0; gap: .6rem; }
+html.consent-open .foot { padding-bottom: 13rem; }
+
+/* ---- privacy text ---- */
+.prose { max-width: 44rem; padding: 3rem 0 1rem; }
+.prose h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; margin-bottom: 1rem; }
+.prose h2 { font-size: 1.5rem; margin: 2.4rem 0 .6rem; }
+.prose p, .prose li { color: var(--mute); }
+.prose strong { color: var(--ink); }
+.prose .lead { font-size: 1.2rem; color: var(--ink); }
+
+/* ---- hero artwork (SVG) ----
+   The chunk shapes are reused with <use>, and their rules must not depend on an ancestor selector (.art ...),
+   otherwise the copies are drawn with the default black fill. tests/browser/site.mjs checks this with a pixel sample. */
+.art .doc { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.art .fold { fill: none; stroke: var(--line); stroke-width: 2; }
+.ln { fill: var(--line); }
+.art .rail { stroke: var(--line); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
+.art .gate { fill: color-mix(in srgb, var(--green) 8%, transparent); stroke: var(--green); stroke-width: 3; }
+.cipher-bg { fill: var(--green); }
+.px { fill: var(--on-green); }
+.px.a { opacity: .95; } .px.b { opacity: .55; } .px.c { opacity: .25; }
+.plain-bg { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.art .lock-body { fill: var(--green); }
+.art .lock-arc { fill: none; stroke: var(--green); stroke-width: 9; stroke-linecap: round; }
+.art .hole { fill: var(--on-green); }
+.art text { font: 700 16px "Hanken Grotesk", system-ui, sans-serif; fill: var(--mute); }
+.art .gate-label { fill: var(--green); font-size: 15px; letter-spacing: .06em; }
+.art .gate { animation: pulse 3.2s ease-in-out infinite; }
+.art .slide { animation: travel 7s linear infinite; }
+.art .plain { animation: fadeout 7s linear infinite; }
+.art .cipher { animation: fadein 7s linear infinite; }
+.art .chunk:nth-child(1), .art .chunk:nth-child(1) * { animation-delay: 0s; }
+.art .chunk:nth-child(2), .art .chunk:nth-child(2) * { animation-delay: -1.4s; }
+.art .chunk:nth-child(3), .art .chunk:nth-child(3) * { animation-delay: -2.8s; }
+.art .chunk:nth-child(4), .art .chunk:nth-child(4) * { animation-delay: -4.2s; }
+.art .chunk:nth-child(5), .art .chunk:nth-child(5) * { animation-delay: -5.6s; }
+@keyframes travel { 0% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 88% { transform: translateX(400px); opacity: 1; } 100% { transform: translateX(400px); opacity: 0; } }
+@keyframes fadeout { 0%, 40% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes fadein { 0%, 40% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes pulse { 0%, 100% { stroke-opacity: .5; } 50% { stroke-opacity: 1; } }
+
+/* ---- scroll reveal ---- */
+.js .rv { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+.js .rv:not(.in) { opacity: 0; transform: translateY(18px); }
+
+/* ---- small screens ---- */
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .dock nav { display: none; }
+  section { padding-top: 3.2rem; }
+  .hero { padding-top: 2.2rem; }
+  .stage { border-radius: 22px; }
+}
+@media (max-width: 420px) { /* hide the name visually, but keep it for screen readers */
+  .brand .nm { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ---- user preferences ---- */
+@media (prefers-reduced-transparency: reduce) { .dock { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { :root { --line: color-mix(in srgb, var(--ink) 45%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .js .rv { transition: none; }
+  .art *, .art { animation: none !important; }
+  .art .chunk:nth-child(1) .slide { transform: translateX(0); }
+  .art .chunk:nth-child(2) .slide { transform: translateX(70px); }
+  .art .chunk:nth-child(3) .slide { transform: translateX(200px); }
+  .art .chunk:nth-child(4) .slide { transform: translateX(300px); }
+  .art .chunk:nth-child(5) .slide { transform: translateX(380px); }
+  .art .chunk:nth-child(-n+3) .cipher { opacity: 0; }
+  .art .chunk:nth-child(n+4) .plain { opacity: 0; }
+}

@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+node_modules
+tests
+reference
+docs
+*.md
+package.json
+package-lock.json
+.DS_Store

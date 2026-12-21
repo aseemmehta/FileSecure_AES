@@ -1,0 +1,13 @@
+export * from './core/constants.js';
+export { FsecError, MSG_WRONG_KEY } from './core/errors.js';
+export { buildHeader, parseHeader } from './core/header.js';
+export { deriveFileKey, generateMasterKey, formatMasterKey, parseMasterKey } from './core/keys.js';
+export { sealChunk, openChunk, makeNonce, makeAad } from './core/chunks.js';
+export { sanitizeFileName, limitNameBytes } from './core/names.js';
+export { Encryptor, Decryptor, encryptBytes, decryptBytes } from './core/core.js';
+export { MEMORY_CAP_BYTES, detectCapabilities, formatBytes } from './io/capabilities.js';
+export { FileSource, BytesSource } from './io/source.js';
+export { FileSystemSink, MemorySink, tooBigMessage } from './io/sinks.js';
+export { encryptStream, prepareDecrypt } from './io/pipeline.js';
+export { createHandler, describeError } from './worker/handler.js';
+export { CryptoClient } from './client.js';

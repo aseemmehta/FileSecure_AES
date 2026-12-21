@@ -1,0 +1,36 @@
+/* Shared design tokens for the landing page, the privacy page and the tool page.
+   Light and dark values follow the portfolio's palette. Theme: a stored choice (data-theme) wins, otherwise the system setting. */
+:root {
+  color-scheme: light;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --bg: #F7F8F7; --surface: #ffffff; --ink: #0F172A; --mute: #475569; --line: #DDE3E0;
+  --green: #077A4E; --on-green: #ffffff; --grad-a: #FFFFFF; --grad-b: #E6F4EE;
+  --glass: rgba(255, 255, 255, .62); --rim: rgba(255, 255, 255, .7);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 18px 40px -18px rgba(15, 23, 42, .18);
+  --shadow-up: 0 2px 4px rgba(15, 23, 42, .06), 0 30px 60px -22px rgba(15, 23, 42, .3);
+  /* status colors (tool page) */
+  --danger: #b3261e; --danger-bg: #fdecea; --warn-fg: #5c4200; --warn-bg: #fff4d6; --ok: #146c2e; --meter-off: #DDE3E0;
+  --s0: #b3261e; --s1: #b4400a; --s2: #7a5f00; --s3: #2e7d32; --s4: #146c2e;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #020617; --surface: #0B1426; --ink: #E7EEF5; --mute: #98A6B8; --line: #1C2940;
+  --green: #10B981; --on-green: #03140E; --grad-a: #0B1426; --grad-b: #0E2A24;
+  --glass: rgba(11, 20, 38, .6); --rim: rgba(255, 255, 255, .08);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px -18px rgba(0, 0, 0, .7);
+  --shadow-up: 0 2px 4px rgba(0, 0, 0, .5), 0 30px 60px -22px rgba(0, 0, 0, .85);
+  --danger: #ff8f86; --danger-bg: #3a1a18; --warn-fg: #ffd987; --warn-bg: #3a2f12; --ok: #7bd88f; --meter-off: #2a3447;
+  --s0: #ff8f86; --s1: #ffa062; --s2: #e8c34a; --s3: #7bd88f; --s4: #5fd37a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #020617; --surface: #0B1426; --ink: #E7EEF5; --mute: #98A6B8; --line: #1C2940;
+    --green: #10B981; --on-green: #03140E; --grad-a: #0B1426; --grad-b: #0E2A24;
+    --glass: rgba(11, 20, 38, .6); --rim: rgba(255, 255, 255, .08);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px -18px rgba(0, 0, 0, .7);
+    --shadow-up: 0 2px 4px rgba(0, 0, 0, .5), 0 30px 60px -22px rgba(0, 0, 0, .85);
+    --danger: #ff8f86; --danger-bg: #3a1a18; --warn-fg: #ffd987; --warn-bg: #3a2f12; --ok: #7bd88f; --meter-off: #2a3447;
+    --s0: #ff8f86; --s1: #ffa062; --s2: #e8c34a; --s3: #7bd88f; --s4: #5fd37a;
+  }
+}
