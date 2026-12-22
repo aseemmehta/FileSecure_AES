@@ -42,6 +42,22 @@ function initReveal() {
 }
 
 initThemeToggle(document.getElementById('theme-toggle'));
+
+// Mobile menu toggle for the glass dock.
+const menuBtn = document.getElementById('menu-toggle');
+const dock = document.querySelector('.dock');
+if (menuBtn && dock) {
+  const setOpen = (open) => {
+    dock.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    const icon = menuBtn.querySelector('span');
+    if (icon) icon.textContent = open ? '✕' : '☰';
+  };
+  menuBtn.addEventListener('click', () => setOpen(!dock.classList.contains('menu-open')));
+  dock.querySelectorAll('.topbar-menu a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  window.addEventListener('resize', () => { if (window.innerWidth > 760) setOpen(false); });
+}
 wireConfigLinks();
 initAnalytics();
 initConsent(document.getElementById('analytics-settings'));
