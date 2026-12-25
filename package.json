@@ -15,6 +15,6 @@
     "@sparticuz/chromium": "^158.0.1",
     "axe-core": "^4.14.1",
     "pngjs": "^7.0.0",
-    "puppeteer-core": "^26.2.0"
+    "puppeteer-core": "^26.3.0"
   }
 }
