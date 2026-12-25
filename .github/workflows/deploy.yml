@@ -30,7 +30,7 @@ jobs:
             python3 -c "import os, pathlib; p=pathlib.Path('dist/assets/js/config.js'); s=p.read_text(); needle=\"export const GA_ID = '';\"; assert needle in s, 'GA_ID placeholder not found'; p.write_text(s.replace(needle, \"export const GA_ID = '\" + os.environ['GA_MEASUREMENT_ID'] + \"';\"))"
           fi
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v3
         with:
